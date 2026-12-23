@@ -101,12 +101,10 @@ galerie affiche alors le visuel de repli. Téléversez de vraies photos depuis
 
 ## Déploiement VPS
 
-> **Noms internes.** Les conteneurs, le volume de données, le réseau Docker
-> et le dossier du serveur portent encore `layercraft`, nom du projet à sa
-> création. Ce sont des identifiants techniques, invisibles des clients, et
-> les renommer imposerait de recréer les volumes et de reprendre la
-> configuration du reverse proxy. À faire en une fois, lors d'une fenêtre
-> de maintenance, pas au fil de l'eau.
+> **Nom du projet.** `docker-compose.yml` fixe `name: digitalcore3d`, qui
+> préfixe les volumes et le réseau. Sans cette ligne, Compose déduirait le
+> nom du dossier : renommer le dossier créerait alors des volumes neufs et
+> vides, base de données comprise.
 
 Deux domaines sont nécessaires : l'application et un sous-domaine pour les
 fichiers. Les presigned URLs sont signées sur le domaine public et la signature
@@ -187,9 +185,9 @@ et reportez-le en bas de `docker-compose.yml`, dans `networks.proxy.name`.
 Puis `docker compose up -d` comme d'habitude. Créez ensuite deux
 *Proxy Hosts* :
 
-- `votredomaine.fr` → Forward Hostname `layercraft-app`, Port `3000`,
+- `votredomaine.fr` → Forward Hostname `digitalcore3d-app`, Port `3000`,
   schéma `http`, *Websockets Support* activé.
-- `fichiers.votredomaine.fr` → Forward Hostname `layercraft-minio`,
+- `fichiers.votredomaine.fr` → Forward Hostname `digitalcore3d-minio`,
   Port `9000`.
 
 Sur l'hôte de l'application, onglet **Advanced** :
@@ -259,7 +257,7 @@ fichiers 3D des clients.
 docker compose exec -T postgres pg_dump -U user impression3d | gzip > sauvegarde-$(date +%F).sql.gz
 
 # Fichiers
-docker run --rm -v layercraft_miniodata:/data -v "$PWD":/sauvegarde alpine \
+docker run --rm -v digitalcore3d_miniodata:/data -v "$PWD":/sauvegarde alpine \
   tar czf /sauvegarde/minio-$(date +%F).tar.gz -C /data .
 ```
 
@@ -327,9 +325,9 @@ journaux en échouant si ce n'est pas le cas au bout de trois minutes.
 Sur le serveur, créer une clé dédiée au déploiement et l'autoriser :
 
 ```bash
-ssh-keygen -t ed25519 -f ~/.ssh/layercraft-deploy -N "" -C "github-actions"
-cat ~/.ssh/layercraft-deploy.pub >> ~/.ssh/authorized_keys
-cat ~/.ssh/layercraft-deploy        # la clé privée, à copier dans le secret
+ssh-keygen -t ed25519 -f ~/.ssh/digitalcore3d-deploy -N "" -C "github-actions"
+cat ~/.ssh/digitalcore3d-deploy.pub >> ~/.ssh/authorized_keys
+cat ~/.ssh/digitalcore3d-deploy        # la clé privée, à copier dans le secret
 ```
 
 Puis l'empreinte du serveur. **Préciser le port si SSH n'écoute pas sur
@@ -354,7 +352,7 @@ Enfin, dans *Settings → Secrets and variables → Actions* du dépôt :
 | `VPS_USER` | l'utilisateur SSH |
 | `VPS_SSH_KEY` | le contenu de la clé **privée** |
 | `VPS_HOST_KEY` | la sortie de `ssh-keyscan` |
-| `VPS_PATH` | facultatif, `/opt/layercraft` par défaut |
+| `VPS_PATH` | facultatif, `/opt/digitalcore3d` par défaut |
 
 Le port doit être le même dans `VPS_PORT` et dans l'empreinte : une entrée
 `known_hosts` relevée sur le 22 ne vaut pas pour une connexion sur un autre
