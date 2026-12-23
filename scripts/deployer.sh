@@ -15,7 +15,7 @@ if [ ! -f docker-compose.yml ]; then
 fi
 
 BRANCHE="${BRANCHE:-main}"
-CONTENEUR="${CONTENEUR:-layercraft-app}"
+CONTENEUR="${CONTENEUR:-digitalcore3d-app}"
 
 echo "→ Récupération de origin/$BRANCHE"
 git fetch --prune origin "$BRANCHE"

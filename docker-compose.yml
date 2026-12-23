@@ -1,6 +1,11 @@
+# Nom du projet, qui préfixe les volumes et le réseau. Explicite, car
+# Compose le déduit sinon du nom du dossier : renommer /opt/digitalcore3d
+# créerait alors des volumes neufs et vides, base de données comprise.
+name: digitalcore3d
+
 services:
   app:
-    container_name: layercraft-app
+    container_name: digitalcore3d-app
     build:
       context: .
       args:
@@ -59,7 +64,7 @@ services:
     profiles: ["outils"]
 
   postgres:
-    container_name: layercraft-postgres
+    container_name: digitalcore3d-postgres
     image: postgres:16-alpine
     restart: unless-stopped
     environment:
@@ -78,7 +83,7 @@ services:
       retries: 10
 
   minio:
-    container_name: layercraft-minio
+    container_name: digitalcore3d-minio
     # MinIO a retiré ses images de Docker Hub (septembre 2026) : `minio/minio`
     # renvoie 404, et quay.io répond 401 aux pulls anonymes depuis fin
     # septembre. pgsty republie le binaire officiel avec le même entrypoint
@@ -104,7 +109,7 @@ volumes:
 
 networks:
   default:
-    name: layercraft
+    name: digitalcore3d
   # Réseau du reverse proxy, créé par lui. Mettre ici le nom que donne
   # `docker network ls` (souvent npm_default).
   # Sans reverse proxy : docker network create proxy
