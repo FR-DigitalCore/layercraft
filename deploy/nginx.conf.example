@@ -12,7 +12,7 @@
 # ce vhost, les aperçus STL et les images de la galerie ne se chargent pas.
 #
 # Mise en place :
-# 1. Copier dans /etc/nginx/sites-available/layercraft, adapter les domaines
+# 1. Copier dans /etc/nginx/sites-available/digitalcore3d, adapter les domaines
 # 2. ln -s vers /etc/nginx/sites-enabled/ puis `nginx -t && systemctl reload nginx`
 # 3. certbot --nginx -d votredomaine.fr -d www.votredomaine.fr -d fichiers.votredomaine.fr
 #    (Certbot réécrit ces blocs pour y ajouter le TLS)
